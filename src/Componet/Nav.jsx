@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { context } from '../App'
+import { useContext } from 'react'
 export default function Nav(){
     const navigate = useNavigate()
     const location = useLocation()
     const [activate,setActivate] = useState()
+    const {store,setStore} = useContext(context)
     const [hide,setHide] = useState(false)
     function handleHome(){
         navigate('/')
@@ -42,7 +45,7 @@ export default function Nav(){
                         <li onClick={handleHome} className={activate === '/' ? 'active' : ""}>Home</li>
                         <li onClick={handleAbout} className={activate === '/About' ? 'active' : ""}>About</li>
                         <li onClick={handleProduct} className={activate === '/Product' ? 'active' : ""}>Product</li>
-                        <li onClick={handleCart} className={activate === '/Cart' ? 'active' : ""}>Cart</li>
+                        <li onClick={handleCart} className={activate === '/Cart' ? 'active' : ""}>Cart {activate === '/Cart' ? "" : <span>{store.length}</span>}</li>
                         <li onClick={handleContact} className={activate === '/Contact' ? 'active' : ""}>Contact</li>
                     </ul>
                 </div>

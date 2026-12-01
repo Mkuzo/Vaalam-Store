@@ -24,6 +24,7 @@ export default function Contact(){
                     </div>
                     <div className="contact-image">
                         <GooGleMap></GooGleMap>
+                        {/* <h1>gafvt76cea</h1> */}
                     </div>
                 </div>
             </div>

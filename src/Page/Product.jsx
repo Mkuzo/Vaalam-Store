@@ -16,12 +16,14 @@ import image15 from '../assets/image15.jpg'
 import { useNavigate } from 'react-router-dom'
 import { useContext } from 'react'
 import { useState,useEffect } from 'react'
+import Portal from '../Componet/Portal'
 import { context } from '../App'
 export default function Product(){
     const {store,setStore} = useContext(context)
     const navigate = useNavigate()
     const [search,setSearch] = useState()
     const [searchStore,setSearchStore] = useState([])
+    const [close,setClose] = useState(false)
     function handleInfo(){
         navigate('/Information')
     }
@@ -128,12 +130,15 @@ export default function Product(){
                     setStore(function(res){
                         return([...res,e])
                     })
+                    setClose(true)
                 }else{
                     alert("Already Exits")
+                    setClose(false)
                 }
             })
         }else{
             setStore([e])
+            setClose(true)
         }
     }
     function searchingProduct(){
@@ -167,7 +172,7 @@ export default function Product(){
     //     }
     // }
     return(
-        <div>
+        <div className="product-page">
             <div className="input">
                 <input type="text" placeholder='Search Products'onChange={handleSearch}/>
                 {/* <input type="text" placeholder='Search By Price'onChange={handleSearch2} m/> */}
@@ -214,7 +219,7 @@ export default function Product(){
                                 <p>Price: ${res.price}</p>
                                 {/* <button onClick={handleInfo}>View Details</button> */}
                                 {/* <p className='p'>Veiw Details</p> */}
-                                <a onClick={handleInfo}>View Details</a>
+                                <button onClick={handleInfo}>View Details</button>
                                 <button onClick={function(){
                                     buy(res)
                                 }}>Add To cart</button>
@@ -223,6 +228,10 @@ export default function Product(){
                     )
                 })}
                 </div>
+                {close === true ? 
+                <Portal setClose={setClose} close={close}></Portal>
+                :"" 
+                }
         </div>
     )
 }
