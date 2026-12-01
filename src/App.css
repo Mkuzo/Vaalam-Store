@@ -436,7 +436,7 @@ html{
   /* overflow-y:scroll; */
 }
 .product-card{
-  width: 299px;
+  width: 269px;
   height: 450px;
   /* background-color: red; */
   display: flex;
@@ -449,6 +449,7 @@ html{
   position: relative;
   /* background-color:gainsboro; */
   /* background-color: white; */
+  margin-left: 20px;
 }
 .product-card:hover{
   /* border: 2px solid rgb(0, 136, 255); */
