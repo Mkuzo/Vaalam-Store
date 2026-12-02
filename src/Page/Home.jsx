@@ -5,15 +5,40 @@ import image3 from '../assets/image3.jpg'
 import image4 from '../assets/image4.jpg'
 import image5 from '../assets/image5.jpg'
 import image6 from '../assets/image6.jpg'
+import Nav from '../Componet/Nav'
+import { useState,useEffect } from 'react'
+import Loader from '../Componet/Loader'
 // import Product from './Product'
 import { useNavigate } from 'react-router-dom'
 export default function Home(){
     const navigate= useNavigate()
+    const [counter,setCounter] = useState(0)
+    const [loading,setLoading] = useState(false)
+    function IncreaseCounter(){
+        setCounter(function(pre){
+            return(pre + 1)
+        })
+        }
+        useEffect(function(){
+            setInterval(function(){
+                IncreaseCounter()
+            },3000)
+    },[])
     function handleProduct(){
         navigate('/Product')
     }
-    return(
+    if(counter < 5){
+            return(
+                <div className='loading-container'>
+                    <h2 className='loading'>Loading ...........</h2>
+                    <Loader></Loader>
+                </div>
+            )
+    }
+    else{
+        return(
         <div>
+            <Nav></Nav>
             <div className="home-container">
                 <div className="home-card">
                     <div className="home-image">
@@ -152,4 +177,5 @@ export default function Home(){
             </div>
         </div>
     )
+    }
 }

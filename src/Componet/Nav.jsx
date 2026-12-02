@@ -56,7 +56,7 @@ export default function Nav(){
                 </div>
                 <div className="smaller-display">
                     <button onClick={hiding}>Links</button>
-                    {hide === true ? 
+                    {hide === true  ? 
                         <div className="block">
                             <ul>
                                 <li onClick={handleHome}>Home</li>

@@ -6,6 +6,7 @@ import './App.css'
 import Nav from './Componet/Nav'
 import AppRoute from './Componet/AppRoute'
 import { createContext } from 'react'
+// import Loader from './Componet/Loader'
 export const context = createContext()
 function App() {
   const [count, setCount] = useState(0)
@@ -23,7 +24,7 @@ function App() {
   return (
     <>
       <context.Provider value={{store,setStore,}}>
-        <Nav></Nav>
+        {/* <Loader></Loader> */}
         <AppRoute></AppRoute>
       </context.Provider>
     </>

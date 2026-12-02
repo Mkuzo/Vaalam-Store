@@ -13,6 +13,8 @@ import image12 from '../assets/image12.jpg'
 import image13 from '../assets/image13.jpg'
 import image14 from '../assets/image14.jpg'
 import image15 from '../assets/image15.jpg'
+import Loader from '../Componet/Loader'
+import Nav from '../Componet/Nav'
 import { useNavigate } from 'react-router-dom'
 import { useContext } from 'react'
 import { useState,useEffect } from 'react'
@@ -171,7 +173,9 @@ export default function Product(){
     //         setSearchStore(searchByPrice)
     //     }
     // }
-    return(
+        return(
+        <div>
+        <Nav></Nav>
         <div className="product-page">
             <div className="input">
                 <input type="text" placeholder='Search Products'onChange={handleSearch}/>
@@ -232,6 +236,7 @@ export default function Product(){
                 <Portal setClose={setClose} close={close}></Portal>
                 :"" 
                 }
+        </div>
         </div>
     )
 }

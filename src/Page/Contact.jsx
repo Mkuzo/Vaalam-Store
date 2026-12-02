@@ -1,7 +1,9 @@
 import GooGleMap from "../Componet/GooGleMap"
+import Nav from "../Componet/Nav"
 export default function Contact(){
     return(
         <div>
+            <Nav></Nav>
             <div className="contact-container">
                 <div className="contact-card">
                     <div className="contact-text">

@@ -1,6 +1,7 @@
 import { useContext, useEffect } from "react"
 import { useState } from "react"
 import { context } from "../App"
+import Nav from "../Componet/Nav"
 import Portal2 from "../Componet/Portal2"
 export default function Cart(){
     const {store,setStore} = useContext(context)
@@ -59,6 +60,8 @@ export default function Cart(){
     //     controll()
     // },[store])
     return(
+        <div>
+            <Nav></Nav>
         <div className="cart">
             <div className="product-container">
                 {store.map(function(res){
@@ -84,6 +87,7 @@ export default function Cart(){
             {close2 === true ? 
                 <Portal2 setClose2={setClose2} close2={close2} remove={remove}></Portal2>
             :""}
+          </div>
           </div>
     )
 }

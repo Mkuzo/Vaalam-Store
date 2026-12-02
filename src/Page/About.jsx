@@ -1,7 +1,9 @@
 import market from '../assets/market.jpg'
+import Nav from "../Componet/Nav"
 export default function About(){
     return(
         <div>
+            <Nav></Nav>
             <div className="about-container">
                 <div className="about-card">
                     <div className="about-image">

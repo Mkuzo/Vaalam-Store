@@ -626,6 +626,17 @@ html{
     right: -35px;
 
   }
+  .loading-container{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .loading-container h2{
+    color: white;
+  }
 @media screen and (max-width: 475px) {
   /* body{
     background-color: rgb(4, 133, 184);
